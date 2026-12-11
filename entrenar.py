@@ -231,7 +231,7 @@ def entrenar(config: dict, tb: TensorboardLogger) -> Path:
         """Valida transcrivint i decideix si aquest pas és el millor adaptador fins ara."""
         valors = validar(model, processor, mostra, config)
         tb.log_validacio(pas, valors)
-        # El pas 0 és el model sense adaptador: és el llistó de buides, bucles i WER que cal superar
+        # El pas 0 és el model de partida, abans d'entrenar: és el llistó de buides, bucles i WER que cal superar
         base = estat.setdefault('base', valors)
         # Un punt és elegible si no calla ni s'inventa text més que el model de partida (tolerància
         # del doble en bucles, igual per a curts i llargs: E33 es va aturar per una sola mostra llarga)

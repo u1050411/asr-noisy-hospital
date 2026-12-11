@@ -67,7 +67,7 @@ def objectiu(trial: optuna.Trial, fase: int, args) -> float:
         "r": p['r'],
         "max_passos": FASES[fase]['max_passos'],
         "desa_cada": 250,
-        # La poda compara les proves cada 500 passos amb la validació sencera
+        # Validació sencera cada 500 passos: la poda compara les proves als 500, 1.000 i 2.000
         "valida_cada": 500,
         "valida_n": 1001,
         "valida_lot": 16,
@@ -141,7 +141,7 @@ def main():
     estudi.optimize(lambda trial: objectiu(trial, args.fase, args), n_trials=max(pendents, 0))
     logger.info(f"Millor prova de la fase {args.fase}: {estudi.best_trial.number}, WER {100 * estudi.best_value:.2f}%, "
                 f"{estudi.best_params}")
-    # Importància de cada hiperparàmetre (fANOVA): a la fase 1, la taxa d'aprenentatge ho explica gairebé tot
+    # Importància de cada hiperparàmetre (mètode per defecte d'Optuna): a la fase 1, la taxa d'aprenentatge ho explica gairebé tot
     if len([t for t in estudi.trials if t.state == optuna.trial.TrialState.COMPLETE]) > 1:
         logger.info(f"Importància: {optuna.importance.get_param_importances(estudi)}")
 

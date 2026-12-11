@@ -68,8 +68,8 @@ python entrenar.py --max_passos 20   # prova ràpida
 
 L'adaptador i la partició es desen a `/srv/lab/resultats/lora_30pc_hospital_USUARI/`. Cada `--valida_cada` passos
 es transcriu una mostra fixa de validació: l'adaptador que es desa és el del millor WER de validació entre els passos
-que no tenen més hipòtesis buides ni més bucles que el model de partida (`seleccio.json`; totes les validacions a
-`validacio.jsonl` i l'ordre exacta a `protocol.json`). Cada `--desa_cada` passos es desa un punt de control a la
+que no tenen més hipòtesis buides que el model de partida ni més del doble de bucles (`seleccio.json`; totes les
+validacions a `validacio.jsonl` i l'ordre exacta a `protocol.json`). Cada `--desa_cada` passos es desa un punt de control a la
 subcarpeta `darrer`: si l'execució mor, la mateixa ordre reprèn exactament on era.
 
 Per comparar el model afinat amb l'original sobre les mateixes converses de prova:
