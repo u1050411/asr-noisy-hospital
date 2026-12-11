@@ -1,0 +1,22 @@
+# Models i àudio
+torch>=2.0,<3.0
+transformers>=5.0,<6.0
+librosa>=0.10
+
+# Dades
+pandas>=2.0,<3.0
+
+# Mètriques
+jiwer>=4.0
+bert-score>=0.3.13
+
+# Entrenament amb LoRA
+peft>=0.21,<1.0
+
+# Cerca d'hiperparàmetres (Experiment 5)
+optuna>=5.0,<6.0
+
+# Seguiment del procés (la mateixa versió que la sessió 5 d'ICS-2026)
+tensorboard==2.19.0
+# TensorBoard 2.19 necessita pkg_resources, que setuptools 81 ja no porta
+setuptools<81

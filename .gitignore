@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Sortides dels experiments: es desen a /srv/lab/resultats, fora del repositori
+resultats*/
+logs_*/
+*.csv
+*.log
+
+# IDE
+.idea/
+.vscode/
