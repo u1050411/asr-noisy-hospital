@@ -1,0 +1,389 @@
+﻿import sys
+import argparse
+import threading
+import csv
+import json
+
+from pathlib import Path
+from datetime import datetime
+from dataclasses import asdict
+from time import perf_counter
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+sys.path.insert(
+    0,
+    str(ROOT / "PrototipASR_V2/codi/PS01")
+)
+
+from font_audio import FontFitxer, FontMicrofon
+from motor_asr import MotorASR
+from motor_streaming import MotorStreaming
+
+
+def main():
+
+    parser = argparse.ArgumentParser(
+        description="PS01 - Streaming continu"
+    )
+
+    parser.add_argument(
+        "--font",
+        choices=["fitxer", "microfon"],
+        required=True
+    )
+
+    parser.add_argument(
+        "--fitxer",
+        type=Path
+    )
+
+    parser.add_argument(
+        "--finestra",
+        type=int,
+        choices=[10, 20, 25],
+        default=20
+    )
+
+    parser.add_argument(
+        "--solapament",
+        type=float,
+        default=1
+    )
+
+    parser.add_argument(
+        "--durada",
+        type=float,
+        default=120
+    )
+
+    parser.add_argument(
+        "--rms",
+        type=float,
+        default=0.008
+    )
+
+    parser.add_argument(
+        "--dispositiu",
+        type=int,
+        default=None
+    )
+
+    args = parser.parse_args()
+
+    if not 0 <= args.solapament < args.finestra:
+        parser.error("Solapament incorrecte")
+
+    if args.durada <= 0:
+        parser.error("Durada incorrecta")
+
+    if args.rms < 0:
+        parser.error("Llindar RMS incorrecte")
+
+    if args.font == "fitxer":
+
+        if args.fitxer is None:
+            parser.error("Cal indicar --fitxer")
+
+        if not args.fitxer.is_file():
+            parser.error("El fitxer no existeix")
+
+        font = FontFitxer(
+            ruta=args.fitxer,
+            frequencia=16000,
+            mida_bloc=1600,
+            temps_real=True
+        )
+
+    else:
+
+        font = FontMicrofon(
+            frequencia=16000,
+            mida_bloc=1600,
+            dispositiu=args.dispositiu
+        )
+
+    motor_asr = MotorASR(
+        llindar_rms=args.rms
+    )
+
+    motor = MotorStreaming(
+        font=font,
+        motor_asr=motor_asr,
+        durada_finestra=args.finestra,
+        solapament=args.solapament
+    )
+
+    identificador = datetime.now().strftime(
+        "%Y%m%d_%H%M%S_%f"
+    )
+
+    sortida = (
+        ROOT
+        / "PrototipASR_V2/resultats/PS01"
+        / f"{identificador}_{args.font}_W{args.finestra:02d}"
+    )
+
+    sortida.mkdir(
+        parents=True,
+        exist_ok=False
+    )
+
+    configuracio = vars(args).copy()
+
+    if configuracio["fitxer"] is not None:
+
+        configuracio["fitxer"] = str(
+            args.fitxer.resolve()
+        )
+
+    with open(
+        sortida / "configuracio.json",
+        "x",
+        encoding="utf-8"
+    ) as f:
+
+        json.dump(
+            configuracio,
+            f,
+            ensure_ascii=False,
+            indent=2
+        )
+
+    resultats = []
+
+    print()
+    print("=" * 65)
+    print("PS01 - STREAMING CONTINU")
+    print("=" * 65)
+    print(f"Font: {args.font}")
+    print(f"Finestra: {args.finestra} s")
+    print(f"Solapament: {args.solapament} s")
+    print(f"Llindar RMS: {args.rms}")
+    print(f"Resultats: {sortida}")
+    print("No es desara cap gravacio d'audio.")
+    print("Les transcripcions es desaran al disc.")
+    print("=" * 65)
+
+    def emetre(resultat):
+
+        asr = resultat.asr
+
+        fila = asdict(asr)
+
+        fila.update({
+            "espera_cua_s": resultat.espera_cua_s,
+            "latencia_fragment_s": resultat.latencia_fragment_s,
+            "instant_emissio": resultat.instant_emissio,
+            "pendents": resultat.pendents,
+            "text_acumulat": resultat.text_acumulat
+        })
+
+        resultats.append(fila)
+
+        print()
+        print("-" * 65)
+
+        print(
+            f"Fragment {asr.numero} | "
+            f"{asr.inici_s:.2f} - {asr.final_s:.2f} s"
+        )
+
+        print(
+            f"Estat: {asr.estat} | "
+            f"RMS: {asr.rms:.5f}"
+        )
+
+        print(
+            f"Inferencia: "
+            f"{asr.temps_inferencia_s:.3f} s"
+        )
+
+        print(
+            f"Espera cua: "
+            f"{resultat.espera_cua_s:.3f} s"
+        )
+
+        print(
+            f"Latencia fragment: "
+            f"{resultat.latencia_fragment_s:.3f} s"
+        )
+
+        print(
+            f"Fragments pendents: "
+            f"{resultat.pendents}"
+        )
+
+        print(f"TEXT: {asr.text}", flush=True)
+
+        if asr.error:
+            print(f"ERROR: {asr.error}")
+
+    temporitzador = None
+    resum = None
+
+    try:
+
+        if args.font == "microfon":
+
+            executar_font = font.executar
+
+            def captura_temporitzada(rebre_bloc, aturar):
+
+                nonlocal temporitzador
+
+                print()
+                print(
+                    f"Captura prevista: {args.durada} s",
+                    flush=True
+                )
+
+                temporitzador = threading.Timer(
+                    args.durada,
+                    aturar.set
+                )
+
+                temporitzador.start()
+
+                try:
+
+                    return executar_font(
+                        rebre_bloc,
+                        aturar
+                    )
+
+                finally:
+
+                    temporitzador.cancel()
+
+            font.executar = captura_temporitzada
+
+        resum = motor.executar(emetre)
+
+    finally:
+
+        if temporitzador is not None:
+            temporitzador.cancel()
+
+        if resultats:
+
+            with open(
+                sortida / "fragments.csv",
+                "x",
+                encoding="utf-8-sig",
+                newline=""
+            ) as f:
+
+                writer = csv.DictWriter(
+                    f,
+                    fieldnames=list(resultats[0].keys())
+                )
+
+                writer.writeheader()
+                writer.writerows(resultats)
+
+    if resum is None:
+        raise RuntimeError("Sessio no finalitzada")
+
+    durada_audio = resum["mostres_rebudes"] / 16000
+
+    temps_inferencia = sum(
+        r["temps_inferencia_s"]
+        for r in resultats
+    )
+
+    resum["durada_audio_s"] = durada_audio
+
+    resum["temps_carrega_model_s"] = (
+        motor_asr.temps_carrega_s
+    )
+
+    resum["temps_inferencia_total_s"] = (
+        temps_inferencia
+    )
+
+    resum["rtf_inferencia"] = (
+        temps_inferencia / durada_audio
+        if durada_audio > 0 else None
+    )
+
+    resum["latencia_mitjana_s"] = (
+        sum(
+            r["latencia_fragment_s"]
+            for r in resultats
+        ) / len(resultats)
+        if resultats else None
+    )
+
+    resum["latencia_maxima_s"] = (
+        max(
+            r["latencia_fragment_s"]
+            for r in resultats
+        )
+        if resultats else None
+    )
+
+    resum["espera_cua_maxima_s"] = (
+        max(
+            r["espera_cua_s"]
+            for r in resultats
+        )
+        if resultats else None
+    )
+
+    with open(
+        sortida / "resum.json",
+        "x",
+        encoding="utf-8"
+    ) as f:
+
+        json.dump(
+            resum,
+            f,
+            ensure_ascii=False,
+            indent=2
+        )
+
+    with open(
+        sortida / "transcripcio.txt",
+        "x",
+        encoding="utf-8"
+    ) as f:
+
+        f.write(resum["text"])
+
+    print()
+    print("=" * 65)
+    print("RESULTATS FINALS")
+    print("=" * 65)
+
+    for clau, valor in resum.items():
+
+        if clau != "text":
+            print(f"{clau}: {valor}")
+
+    print()
+    print("TRANSCRIPCIO ACUMULADA")
+    print("-" * 65)
+    print(resum["text"])
+
+    print()
+    print(f"Resultats desats a: {sortida}")
+
+    if resum["errors"] or resum["incidencies"]:
+
+        print("AVIS: sessio amb incidencies")
+        sys.exit(1)
+
+    if durada_audio == 0:
+
+        print("ERROR: no s'ha rebut audio")
+        sys.exit(1)
+
+    print("OK: sessio finalitzada sense incidencies registrades")
+
+
+if __name__ == "__main__":
+
+    main()
