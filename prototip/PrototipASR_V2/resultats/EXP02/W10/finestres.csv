@@ -1,0 +1,18 @@
+﻿fitxer,condicio,finestra,inici_s,durada_s,rms,estat,temps_s,text
+m01_o00.wav,o00,1,0.0,10.0,0.045959,transcrit,5.834,El diagnòstic final de tuberculosi es realitza mitjançant l’examen d’esput a la recerca de bacils acidorresistents al microscopi i anormal.
+m01_o00.wav,o00,2,9.0,10.0,0.04671,transcrit,5.457,"microscopi i anàlisis de sang com el recompte total de leucòcits, el recompte diferencial de leucòcits, la taxa de sedimentació d’eritròcits,"
+m01_o00.wav,o00,3,18.0,1.93,0.030703,transcrit,5.61,"d’eritròcits, etc."
+m02_o00.wav,o00,1,0.0,10.0,0.038802,transcrit,6.2,"Tinc un bony de mida d’una cambra a la part superior de l’avantbraç esquerre. No es nota gaire per fora, però quan em frego per sobre, ho sento i és dolorós."
+m02_o00.wav,o00,2,9.0,10.0,0.039771,transcrit,6.258,"Sento i és dolorós. En una escala de l’ u al deu, jo diria que és un sis. No hi ha blaus ni marques en aquesta zona. M’acabo d’adonar."
+m02_o00.wav,o00,3,18.0,5.12,0.03758,transcrit,5.952,"M’acabo d’adonar fa una setmana més o menys, i tinc curiositat per saber què pot ser."
+m03_b20.wav,b20,1,0.0,10.0,0.056086,transcrit,6.0,"La probabilitat de tuberculosi és més gran si la persona és fumadora, diabètica o pren esteroides i experimenta tos, febre."
+m03_b20.wav,b20,2,9.0,7.57,0.050003,transcrit,6.224,"febre, producció d’esput, dificultat respiratòria, disminució de la gana o pèrdua de pes."
+m04_b40.wav,b40,1,0.0,10.0,0.052905,transcrit,6.134,"Benvingut al centre de salut. Les densitats de fibroasa al lòbul superior indiquen tuberculosi dels pulmons,"
+m04_b40.wav,b40,2,9.0,4.18,0.04971,transcrit,5.84,"i dels pulmons, ja que no es detecten altres anomalies."
+m05_b60.wav,b60,1,0.0,10.0,0.1549,transcrit,6.193,Hola. Per què no intentes fer servir alguns antitranspirants per a Omer? Aquests no tenen una olor dolça i haurien de ser més tolerables per als seus
+m05_b60.wav,b60,2,9.0,10.0,0.154473,transcrit,5.974,"per als seus sentits augmentats en aquest moment. En resposta a la teva pregunta, sí, les hormones et poden fer olor indirectament."
+m05_b60.wav,b60,3,18.0,2.52,0.154295,transcrit,5.816,Els meus millors desitjos.
+m09_llarga_b20.wav,b20,1,0.0,10.0,0.034045,transcrit,6.17,Els nervis espinals provenen dels buits entre les vèrtebres. Les protuberàncies dels discos causen compressió de la medul·la espinal i els nervis.
+m09_llarga_b20.wav,b20,2,9.0,10.0,0.038984,transcrit,6.119,"i els nervis. Aquests nervis espinals a l’àrea toràcica proveeixen els seus músculs intercostals, per la qual cosa el dolor que irradia juntament amb la dificultat"
+m09_llarga_b20.wav,b20,3,18.0,10.0,0.033245,transcrit,6.14,"juntament amb la dificultat respiratòria és degut a això. Com que és simptomàtic, cal teràpia per a les protuberàncies del disc. Jo suggeriria si."
+m09_llarga_b20.wav,b20,4,27.0,3.14,0.040706,transcrit,5.964,Jo suggeriria cercar una opinió ortopèdica.

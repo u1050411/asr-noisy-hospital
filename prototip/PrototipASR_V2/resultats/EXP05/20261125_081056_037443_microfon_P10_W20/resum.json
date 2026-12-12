@@ -1,0 +1,52 @@
+﻿{
+    "temps_total_s":  122.41017320007086,
+    "blocs_rebuts":  1197,
+    "mostres_font":  1915200,
+    "mostres_rebudes":  1915200,
+    "mostres_segmentades":  1915200,
+    "fragments_generats":  13,
+    "fragments_processats":  13,
+    "max_cua_blocs":  1,
+    "max_cua_fragments":  1,
+    "incidencies":  [
+
+                    ],
+    "errors":  [
+
+               ],
+    "provisionals_generats":  6,
+    "provisionals_processats":  6,
+    "provisionals_omesos":  0,
+    "consolidats_generats":  7,
+    "consolidats_processats":  7,
+    "primer_text_s":  17.254308300092816,
+    "intervals_actualitzacio_s":  [
+                                      10.381137399934232,
+                                      8.516888000071049,
+                                      10.256087400019169,
+                                      8.710425999946892,
+                                      10.48221469996497,
+                                      8.704339500050992,
+                                      10.103745500091463,
+                                      8.702623999677598,
+                                      10.28233030019328,
+                                      8.903067000210285,
+                                      10.034912999719381
+                                  ],
+    "durada_audio_s":  119.7,
+    "temps_inferencia_provisional_s":  35.53265770012513,
+    "rtf_provisional":  0.296847599833961,
+    "latencia_mitjana_provisional_s":  5.9245080666927,
+    "temps_inferencia_consolidat_s":  37.056403200142086,
+    "rtf_consolidat":  0.30957730325933236,
+    "latencia_mitjana_consolidat_s":  5.490793557105852,
+    "primer_text_s_sense_carrega":  16.27402039989829,
+    "interval_mitja_actualitzacio_s":  9.552524799989028,
+    "interval_maxim_actualitzacio_s":  10.48221469996497,
+    "temps_carrega_model_s":  0.9802879001945257,
+    "temps_inferencia_total_s":  72.58906090026721,
+    "rtf_inferencia":  0.6064249030932933,
+    "latencia_mitjana_s":  5.690969484607474,
+    "latencia_maxima_s":  6.354546300135553,
+    "espera_cua_maxima_s":  1.217066700104624
+}

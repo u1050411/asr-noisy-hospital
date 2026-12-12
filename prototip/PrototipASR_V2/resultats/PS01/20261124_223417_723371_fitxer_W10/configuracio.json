@@ -1,0 +1,9 @@
+﻿{
+    "font":  "fitxer",
+    "fitxer":  "proves/audios_PS01/PS01_A_conversa_01.wav",
+    "finestra":  10,
+    "solapament":  1.0,
+    "durada":  120,
+    "rms":  0.008,
+    "dispositiu":  null
+}
