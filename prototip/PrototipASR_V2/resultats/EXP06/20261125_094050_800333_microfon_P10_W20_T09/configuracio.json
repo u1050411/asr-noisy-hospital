@@ -1,0 +1,39 @@
+{
+  "font": "microfon",
+  "fitxer": null,
+  "finestra": 20,
+  "solapament": 1.0,
+  "durada": 120.0,
+  "rms": 0.008,
+  "dispositiu": null,
+  "provisional": 10,
+  "fils": null,
+  "aturada_manual": true,
+  "requisits_equip": {
+    "estat": "compatible",
+    "compatible": true,
+    "compleix_minims": true,
+    "requereix_confirmacio": false,
+    "sistema": "Windows",
+    "versio": "10.0.26100",
+    "arquitectura_bits": 64,
+    "processadors_logics": 12,
+    "processadors_disponibles": 12,
+    "ram_total_gib": 14.76,
+    "ram_disponible_gib": 7.96,
+    "fils_recomanats": 9,
+    "errors": [],
+    "avisos": [],
+    "incompliments_minims": []
+  },
+  "confirmacio_rendiment_no_garantit": false,
+  "fils_assignats": 9,
+  "mode_fils": "automatic",
+  "maquinari": {
+    "nuclis_fisics": 6,
+    "processadors_logics": 12,
+    "processadors_disponibles": 12,
+    "ram_total_gib": 14.763988494873047
+  },
+  "interval_monitoratge_s": 1.0
+}

@@ -1,0 +1,20 @@
+﻿{
+    "font":  "fitxer",
+    "fitxer":  "proves/audios_PS01/PS01_A_conversa_01.wav",
+    "finestra":  20,
+    "solapament":  1.0,
+    "durada":  120,
+    "rms":  0.008,
+    "dispositiu":  null,
+    "provisional":  10,
+    "fils":  null,
+    "fils_assignats":  9,
+    "mode_fils":  "automatic",
+    "maquinari":  {
+                      "nuclis_fisics":  6,
+                      "processadors_logics":  12,
+                      "processadors_disponibles":  12,
+                      "ram_total_gib":  14.763988494873047
+                  },
+    "interval_monitoratge_s":  1.0
+}

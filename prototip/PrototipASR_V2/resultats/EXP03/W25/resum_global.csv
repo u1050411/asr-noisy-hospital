@@ -1,0 +1,7 @@
+﻿estrategia,tipus_referencia,mostres,paraules_referencia,substitucions,omissions,insercions,errors,paraules_eliminades,temps_deduplicacio_ms,wer_percent
+A_sense_deduplicacio,referencia,6,292,3,0,4,7,0,0.09689999999999999,2.3972602739726026
+A_sense_deduplicacio,esperat,6,292,1,0,4,5,0,0.09689999999999999,1.7123287671232876
+B_original,referencia,6,292,3,0,0,3,4,0.5297,1.0273972602739727
+B_original,esperat,6,292,1,0,0,1,4,0.5297,0.3424657534246575
+C_v2,referencia,6,292,3,0,0,3,4,1.1009,1.0273972602739727
+C_v2,esperat,6,292,1,0,0,1,4,1.1009,0.3424657534246575

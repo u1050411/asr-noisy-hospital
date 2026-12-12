@@ -1,0 +1,33 @@
+﻿fitxer,condicio,finestra,inici_s,durada_s,rms,estat,temps_s,text
+m01_o00.wav,o00,1,0.0,5.0,0.045024,transcrit,3.405,El diagnòstic final de tuberculosi es realitza mitjançant l’examen.
+m01_o00.wav,o00,2,4.0,5.0,0.04681,transcrit,3.377,mitjançant l’examen d’esput a la recerca de bacils acidorresistents al mitjançant.
+m01_o00.wav,o00,3,8.0,5.0,0.049964,transcrit,3.55,resistents al microscopi i anàlisis de sang com el recompte total de l’ocòleg.
+m01_o00.wav,o00,4,12.0,5.0,0.047675,transcrit,3.532,"total de leucòcits, el recompte diferencial de leucòcits, la taxa de"
+m01_o00.wav,o00,5,16.0,3.93,0.038367,transcrit,3.731,"la taxa de sedimentació d’eritròcits, etc."
+m02_o00.wav,o00,1,0.0,5.0,0.0353,transcrit,3.776,Tinc un bony de mida d’una cambra a la part superior de l’avantbraç esquerre.
+m02_o00.wav,o00,2,4.0,5.0,0.039952,transcrit,3.6,"No es nota gaire per fora, però quan em frego per sobre, ho sento."
+m02_o00.wav,o00,3,8.0,5.0,0.037869,transcrit,3.658,"per sobre, ho sento i és dolorós. En una escala de l’ u al deu, joc."
+m02_o00.wav,o00,4,12.0,5.0,0.040867,transcrit,3.662,"del o el deu, jo diria que és un sis. No hi ha blaus ni marques en aquest moment."
+m02_o00.wav,o00,5,16.0,5.0,0.038206,transcrit,3.691,"ni marques en aquesta zona. M’acabo d’adonar fa una setmana més o menys, i tinc"
+m02_o00.wav,o00,6,20.0,3.12,0.022515,transcrit,3.604,"o menys, i tinc curiositat per saber què pot ser."
+m03_b20.wav,b20,1,0.0,5.0,0.055924,transcrit,3.628,La probabilitat de tuberculosi és més gran si la persona és foment.
+m03_b20.wav,b20,2,4.0,5.0,0.059338,transcrit,3.678,"Persona, és fumadora, diabètica o pren esteroides, i experimenta tos."
+m03_b20.wav,b20,3,8.0,5.0,0.048594,transcrit,3.673,"Experimenta tos, febre, producció d’esput, dificultat respiratòria,"
+m03_b20.wav,b20,4,12.0,4.57,0.054491,transcrit,3.684,"l’alitat respiratòria, disminució de la gana o pèrdua de pes."
+m04_b40.wav,b40,1,0.0,5.0,0.050004,transcrit,3.81,Benvingut al centre de salut.
+m04_b40.wav,b40,2,4.0,5.0,0.059409,transcrit,3.7,Les densitats de fibroasa al lòbul superior indiquen tuberculosi.
+m04_b40.wav,b40,3,8.0,5.0,0.051781,transcrit,3.606,"com tuberculosi dels pulmons, ja que no es detecten altres anomalies."
+m04_b40.wav,b40,4,12.0,1.18,0.049067,transcrit,3.629,Sent-ho mal.
+m05_b60.wav,b60,1,0.0,5.0,0.154512,transcrit,3.8,Hola. Per què no intentes fer servir alguns antitranspirants per a Omnia?
+m05_b60.wav,b60,2,4.0,5.0,0.155356,transcrit,3.701,"per a home? Aquests rutenen una olor dolça, i haurien de ser més tolerants?"
+m05_b60.wav,b60,3,8.0,5.0,0.150055,transcrit,3.649,Haurien de ser més tolerables per als seus sentits augmentats en aquest moment?
+m05_b60.wav,b60,4,12.0,5.0,0.157597,transcrit,3.652,"En resposta a la teva pregunta, sí, les hormonals et poden fer olorínia."
+m05_b60.wav,b60,5,16.0,4.52,0.153411,transcrit,3.609,Poden fer olor indirectament. Els meus millors desitjos.
+m09_llarga_b20.wav,b20,1,0.0,5.0,0.031802,transcrit,3.645,Els nervis espinals provenen dels buits entre les vèrtebres.
+m09_llarga_b20.wav,b20,2,4.0,5.0,0.03508,transcrit,3.648,"Les protuberàncies dels discos causen compressió de la medul·la espinal i,"
+m09_llarga_b20.wav,b20,3,8.0,5.0,0.036742,transcrit,3.74,la medul·la espinal i els nervis. Aquests nervis espinals a l’àrea toràcica
+m09_llarga_b20.wav,b20,4,12.0,5.0,0.041583,transcrit,3.705,"Nals a l’àrea toràcica proveeixen els seus músculs intercostals, per la qual cosa el dolor"
+m09_llarga_b20.wav,b20,5,16.0,5.0,0.039461,transcrit,3.713,per la qual cosa el dolor que irradia juntament amb la dificultat respiratòria és degut a això.
+m09_llarga_b20.wav,b20,6,20.0,5.0,0.033563,transcrit,3.708,"la mesòria és degut a això. Com que és simptomàtic, cal teràpia per a les protubercies."
+m09_llarga_b20.wav,b20,7,24.0,5.0,0.03789,transcrit,3.644,per a les protuberàncies del disc. Jo suggeriria cercar una opinió.
+m09_llarga_b20.wav,b20,8,28.0,2.14,0.040499,transcrit,3.565,Cercar una opinió ortopèdica.

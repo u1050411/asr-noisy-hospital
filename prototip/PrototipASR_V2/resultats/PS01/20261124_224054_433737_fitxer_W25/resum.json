@@ -1,0 +1,21 @@
+{
+  "temps_total_s": 185.98875050013885,
+  "blocs_rebuts": 1800,
+  "mostres_font": 2880000,
+  "mostres_rebudes": 2880000,
+  "mostres_segmentades": 2880000,
+  "fragments_generats": 8,
+  "fragments_processats": 8,
+  "max_cua_blocs": 1,
+  "max_cua_fragments": 1,
+  "incidencies": [],
+  "errors": [],
+  "text": "bon dia abans de començar el torn repassarem una mica l'avalució dels pacients que tenim ingressats a la unitat de medicina interna el primer pacient és un home de setanta-dos anys amb antecedents d'hipertensió arterial diabetis mellitus de tipus dos i insuficiència renal crònica va ingressar ahir a la tarda per un quadre de disney dismnea progressiva tos productiva i febre de trenta-vuit coma cinc graus durant la nit ha mantingut una saturació d'oxigen del noranta-quatre per cent en ulleres nasals a dos litres per minuts la freqüència cardíaca és de vuitanta-sis batecs per minut i la pressió arterial és de cent trenta-cinc sobre setanta-vuit ja he fet una analítica de conductes ha fet una analítica de control aquest matí sí però encara no tenim tots els resultats de moment presenta leucocitosi amb neutrofília i una elevació de la proteïna c reactiva la creatinina és d'un coma vuit mil·ligrams per decilitre la radiografia de tòrax mostra un infiltrat pulmonar a la base dreta no s'observen signes de pneumotòrax ni vessament pleural significatiu pel que fa al tractament s'està pendent de la valoració mèdica i dels resultats dels hemocultius per cert el pacient té alguna al·lèrgia medicamentosa coneguda no no consta cap al·lèrgia a la no ens té cap al·lèrgia a la història clínica però ho tornarem a confirmar amb ell el segon pacient va ingraciar per dolor abdominal i episodi de nàusees i vòmits l'ecografia abdominal mostra una litiasi biliar sense signes evidents de colecistitis aguda durant la matinada ha referit una millora del dolor ahir tenia una glucèmia de cent vuitanta perdona de cent vuitanta-vuit mil·ligrams per decilitre aquest matí s'ha repetit el control també hem de revisar el balanç hídric la diuresi i el registre de les constants vitals és important és molt important qualsevol canvi en l'estat de consciència quedi correcte quedi correctament documentat respecte a la tercera pacient present antecedents de fibril·lació auricular dislipèmia i hipotiroïdisme està pendent de d'una ecocardiografia i d'una valoració pel servei de cardiologia durant l'exploració neurològica no s'ha detectat cap dèficit motor ni alteracions de la sensibilitat la pacient està conscient oriental i col·laboradora d'acord ens queda alguna prova pendent",
+  "durada_audio_s": 180.0,
+  "temps_carrega_model_s": 0.5039697997272015,
+  "temps_inferencia_total_s": 46.81327090039849,
+  "rtf_inferencia": 0.26007372722443606,
+  "latencia_mitjana_s": 5.855762124992907,
+  "latencia_maxima_s": 6.091000000014901,
+  "espera_cua_maxima_s": 0.00011190026998519897
+}

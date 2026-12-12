@@ -1,0 +1,24 @@
+﻿{
+    "temps_total_s":  126.88536680024117,
+    "blocs_rebuts":  1197,
+    "mostres_font":  1915200,
+    "mostres_rebudes":  1915200,
+    "mostres_segmentades":  1915200,
+    "fragments_generats":  7,
+    "fragments_processats":  7,
+    "max_cua_blocs":  1,
+    "max_cua_fragments":  1,
+    "incidencies":  [
+
+                    ],
+    "errors":  [
+
+               ],
+    "durada_audio_s":  119.7,
+    "temps_carrega_model_s":  0.49478449998423457,
+    "temps_inferencia_total_s":  39.32412810018286,
+    "rtf_inferencia":  0.3285223734351116,
+    "latencia_mitjana_s":  5.760932028692748,
+    "latencia_maxima_s":  6.335121000185609,
+    "espera_cua_maxima_s":  0.8494061999954283
+}
