@@ -59,14 +59,14 @@ No s'utilitza un model VAD addicional ni es fa diarització. L'assignació de fi
 | EXP07 | Integrar els motors en una interfície gràfica. |
 | EXP08 | Adaptar les rutes i generar la distribució portable. |
 
-El CHANGELOG conserva la cronologia i els informes PDF de `documentacio/` descriuen els experiments amb més detall. EXP04 no té un motor VAD implementat ni resultats d'inferència VAD.
+El [CHANGELOG](CHANGELOG.md) conserva la cronologia i els [informes PDF](documentacio/) descriuen els experiments amb més detall. EXP04 no té un motor VAD implementat ni resultats d'inferència VAD.
 
-## 5. Estructura de l'entrega
+## 5. Estructura del repositori
 
-El README es troba dins de `PrototipASR_V2/`. L'arrel de treball és la carpeta superior que conté també el model i les dependències compartides.
+El codi font del prototip es troba dins de la carpeta `prototip/` del repositori. Aquesta carpeta constitueix l'arrel de treball per executar els scripts i generar la distribució portable.
 
 ```text
-Entrega_PrototipASR_V2/
+prototip/
 ├── PrototipASR_V2/
 │   ├── codi/
 │   │   ├── EXP03/    # Deduplicació i mètriques WER
@@ -83,13 +83,19 @@ Entrega_PrototipASR_V2/
 │   ├── CHANGELOG.md
 │   └── README.md
 ├── codi/whisper_bridge/ # Bridge original (CPP i DLL)
-├── model_ggml_e52/      # ggml-model-q5_k.bin
+├── model_ggml_e52/      # Carpeta que cal crear localment
+│   └── ggml-model-q5_k.bin
 ├── mostres/             # Mostres i CSV de referències
 ├── whisper.cpp/build/bin/Release/ # Quatre DLL natives
 ├── llicencies/
+├── COMPILACIO.md
+├── VALIDACIO.md
+├── README.md
 ├── requirements.txt
 └── requirements-build.txt
 ```
+
+El model `ggml-model-q5_k.bin` es distribueix separadament mitjançant la [Release PrototipASR_V2](https://github.com/u1050411/asr-noisy-hospital/releases/tag/PrototipASR_V2). Per executar el codi font, cal descarregar-lo i situar-lo a la carpeta `prototip/model_ggml_e52/`.
 
 Les rutes relatives originals permeten compartir un únic model entre els experiments. No s'inclouen entorns virtuals, checkpoints d'entrenament, fitxers temporals, executables antics ni ZIP redundants. Les carpetes de compilació i distribució del prototip es generen durant l'empaquetament.
 
@@ -107,7 +113,9 @@ Els llindars de rendiment són estimacions, no mínims demostrats en diversos eq
 
 ## 7. Execució en desenvolupament
 
-Des de l'arrel `Entrega_PrototipASR_V2`, en PowerShell:
+Descarregueu el codi font i el model seguint les instruccions de la [guia de compilació](../COMPILACIO.md).
+
+Un cop situat el model a la carpeta corresponent, obriu PowerShell des de l'arrel `prototip/` i executeu:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -119,25 +127,21 @@ Les versions principals de les dependències estan fixades; no es tracta d'un bl
 
 ## 8. Generació de la distribució portable
 
-Des de la mateixa arrel, amb l'entorn virtual creat:
+La distribució portable es genera amb PyInstaller en mode `onedir`, utilitzant el fitxer `config/PrototipASR_V2.spec`.
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
-.\.venv\Scripts\python.exe -m PyInstaller --clean --distpath PrototipASR_V2\dist --workpath PrototipASR_V2\build\pyinstaller PrototipASR_V2\config\PrototipASR_V2.spec
-```
+El procediment complet de preparació, compilació, incorporació dels recursos externs, validació i generació del ZIP es descriu a la [guia de compilació i distribució](../COMPILACIO.md).
 
-Copieu el model, el bridge EXP06 i les quatre DLL natives al costat de l'executable generat:
+La distribució resultant conté l'executable, la carpeta `_internal/`, el model E52 Q5_K, el bridge EXP06, les quatre DLL natives i la carpeta de llicències.
 
-```powershell
-$desti = 'PrototipASR_V2\dist\PrototipASR_V2'
-Copy-Item model_ggml_e52\ggml-model-q5_k.bin $desti -ErrorAction Stop
-Copy-Item PrototipASR_V2\bridge\whisper_bridge_exp06.dll $desti -ErrorAction Stop
-foreach ($dll in @('whisper.dll','ggml.dll','ggml-base.dll','ggml-cpu.dll')) {
-    Copy-Item "whisper.cpp\build\bin\Release\$dll" $desti -ErrorAction Stop
-}
-```
+Les DLL natives es proporcionen precompilades: no s'inclou el repositori complet ni l'entorn necessari per reconstruir Whisper.cpp des de zero.
 
-La distribució resultant conté l'executable, `_internal/` i els sis recursos externs. No requereix una instal·lació independent de Python. Les DLL natives es proporcionen precompilades: no s'inclou el repositori complet ni l'entorn necessari per reconstruir Whisper.cpp des de zero.
+### Execució directa del portable
+
+La versió portable final està disponible a la [Release PrototipASR_V2](https://github.com/u1050411/asr-noisy-hospital/releases/tag/PrototipASR_V2).
+
+Per executar-la, descarregueu `PrototipASR_V2_Portable.zip`, descomprimiu-lo íntegrament en una carpeta i executeu `PrototipASR_V2.exe`.
+
+No cal instal·lar Python, compilar el codi font ni descarregar el model per separat, ja que està incorporat al ZIP.
 
 ## 9. Resultats principals
 
@@ -148,9 +152,11 @@ La distribució resultant conté l'executable, `_internal/` i els sis recursos e
 | PS01 | RTF d'inferència W20: 0,321 en fitxer de 180 s; 0,329 en micròfon. |
 | EXP05 | RTF 0,665 en fitxer de 180 s; primer text en 16,32 s sense càrrega del model; actualitzacions cada 9,44 s de mitjana. |
 | EXP06 | Amb 9 fils ASR: RTF 0,691; CPU global mitjana 53,55%; RAM màxima del procés 788,72 MiB. |
-| EXP08 | ZIP portable generat de 560,21 MiB. |
+| EXP08 | ZIP portable original generat de 560,21 MiB. |
 
 El RTF d'inferència és la suma dels temps d'inferència dividida per la durada de l'àudio; no equival a la latència percebuda. Els WER d'EXP01–EXP03 provenen de sis gravacions (aproximadament 123 s i 292 paraules de referència). No es poden extrapolar directament a converses hospitalàries reals.
+
+Els registres experimentals es poden consultar a la carpeta [resultats/](resultats/).
 
 ## 10. Dades, privacitat i reproducció
 
@@ -162,12 +168,25 @@ Per repetir experiments, utilitzeu una còpia de treball separada i preserveu el
 
 ## 11. Validació i limitacions
 
-La compilació original i les proves funcionals es documenten als informes experimentals. En preparar aquesta entrega s'han revisat les importacions i la sintaxi de 29 scripts Python i un fitxer SPEC, sense errors de sintaxi. No s'ha repetit la compilació ni l'execució des de l'estructura d'entrega.
+La compilació original i les proves funcionals es documenten als informes experimentals. En preparar aquesta entrega s'han revisat les importacions i la sintaxi de 29 scripts Python i un fitxer SPEC, sense errors de sintaxi. No s'ha repetit la compilació ni l'execució des de l'estructura de distribució del repositori.
 
 Queden pendents l'avaluació quantitativa amb converses hospitalàries reals, la validació de sessions llargues, les proves en altres equips i la comprovació dels llindars mínims de rendiment. La transcripció progressiva redueix l'espera inicial, però no s'ha demostrat que millori el WER. Poden persistir errors de reconeixement i unions imperfectes entre fragments. Cal supervisió humana abans de qualsevol ús assistencial.
 
+Consulteu la [guia de validació](../VALIDACIO.md) per conèixer l'abast de les comprovacions efectuades i el protocol de validació després d'una nova compilació.
+
 ## 12. Llicències i documentació
 
-La carpeta `llicencies/` conté els textos MIT de Whisper, Whisper.cpp i GGML i el document `PROCEDENCIA.md`. Les condicions de redistribució de les dades externes i els avisos addicionals de tercers estan pendents de verificació. No s'ha completat una auditoria de privacitat de tota la documentació gràfica.
+La carpeta [llicencies/](../llicencies/) conté els textos MIT de Whisper, Whisper.cpp i GGML i el document de procedència. Les condicions de redistribució de les dades externes i els avisos addicionals de tercers estan pendents de verificació. No s'ha completat una auditoria de privacitat de tota la documentació gràfica.
 
-Consulteu `CHANGELOG.md` per a l'evolució tècnica i `documentacio/` per als informes experimentals.
+### Documentació complementària
+
+- [README general del prototip](../README.md)
+- [Historial dels experiments — CHANGELOG](CHANGELOG.md)
+- [Guia de compilació i distribució](../COMPILACIO.md)
+- [Guia de validació](../VALIDACIO.md)
+- [Informes experimentals](documentacio/)
+- [Resultats experimentals](resultats/)
+- [Llicències i procedència](../llicencies/PROCEDENCIA.md)
+- [Descàrregues — Release PrototipASR_V2](https://github.com/u1050411/asr-noisy-hospital/releases/tag/PrototipASR_V2)
+
+Prototip de caràcter acadèmic i experimental, no validat per a ús clínic.
