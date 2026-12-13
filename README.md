@@ -574,7 +574,7 @@ Afegir dades en català a l’entrenament permetrà transcriure el català mèdi
 
 En primer lloc, el model E36 sorgeix de continuar entrenant l’adaptador anglès (E35) amb FLEURS en català, castellà i anglès (7.690 àudios d’entrenament).
 
-A partir d’aquest model E36, es proven tres combinacions de dades:
+A partir d’aquest model E36, s’afegeixen noves dades en les tres combinacions següents:
 
 - **Model E41:** converses mèdiques sintètiques de MedDialog-CA (28.450 àudios, 149,7 h)
 
