@@ -93,7 +93,7 @@ Per a cada model i condició de soroll calcula el WER, el CER, el MTRA (termes m
 | [`MANUAL.md`](MANUAL.md) | les ordres de cada experiment de la memòria |
 | [`prototip`](https://github.com/u1050411/asr-noisy-hospital/tree/main/prototip) | Codi font i documentació del prototip de transcriptor: experiments, resultats, informes i instruccions. |
 | [`PrototipASR_V2`](https://github.com/u1050411/asr-noisy-hospital/releases/tag/PrototipASR_V2) | Release defintiu: Model, aplicació portable i codi font descarregable. |
-| [`PrototipASR_V2_Portable.zip`]([https://github.com/u1050411/asr-noisy-hospital/releases/tag/PrototipASR_V2](https://github.com/u1050411/asr-noisy-hospital/releases/download/PrototipASR_V2/PrototipASR_V2_Portable.zip) | Descàrrega directa del transcriptor (Windows de 64 bits · 560 MB · Sense instal·lar Python). |
+| [`PrototipASR_V2_Portable.zip`](https://github.com/u1050411/asr-noisy-hospital/releases/download/PrototipASR_V2/PrototipASR_V2_Portable.zip) | Descàrrega directa del transcriptor (Windows de 64 bits · 560 MB · Sense instal·lar Python). |
 
 
 ### Instal·lació
