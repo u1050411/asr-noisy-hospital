@@ -609,9 +609,9 @@ Cap de les tres combinacions amb dades en català no guanya a totes les proves (
 | **Original (large-v3)** | 11,50 %          | 13,27 %        | 16,09 %     | 3,41 %                 |
 | **E41**                 | **7,27 %**       | 11,21 %        | 13,64 %     | 3,73 %                 |
 | **E42**                 | 10,31 %          | **8,00 %**     | 13,98 %     | 3,07 %                 |
-| **E43**                 | 8,62 %           | 8,36 %         | **10,95 %** | 3,57 %                 |
+| **E43**                 | 8,62 %           | **8,36 %**        | 10,95 % | 3,57 %                  |
 
-***Taula 6.*** Avaluació del WER per a les primeres proves de models entrenats amb àudios en català. En verd, el WER més baix de cada conjunt de prova en català.
+***Taula 6.*** Avaluació del WER per a les primeres proves de models entrenats amb àudios en català. En negreta, el WER més baix de cada conjunt de prova en català.
 
 L’aplicació de correctors tampoc millora significativament. Per exemple, E41 amb MedDialog-CA passa del 7,27% al 6,92% amb el guardià, al 6,59% amb el corrector de diccionari i al 6,30% amb el model de llenguatge, que va trigar 4,5 h a corregir una sola prova.
 
@@ -767,7 +767,7 @@ Podem observar a la **Figura 14** que la millora relativa en els models petits �
 | **turbo** | 809 M | 3,90 % | **2,45 %** | **0,0069** | **0,048** |
 | **large-v3** | 1.550 M | 3,41 % | **2,01 %** | 0,0122 | 0,161 |
 
-***Taula 9.*** Error i velocitat de les cinc mides (prova d'anglès; RTF al servidor amb els models originals en 16 bits, sobre els 4.216 àudios, i a un portàtil amb GPU integrada amb els models adaptats i pesos de 8 bits, sobre 80 àudios de la prova). En verd, els valors rellevants a comparar. Cal indicar que les proves al portàtil no es corresponen al mateix portàtil que s’ha utilitzat als Experiments del prototip de transcriptor.
+***Taula 9.*** Error i velocitat de les cinc mides (prova d'anglès; RTF al servidor amb els models originals en 16 bits, sobre els 4.216 àudios, i a un portàtil amb GPU integrada amb els models adaptats i pesos de 8 bits, sobre 80 àudios de la prova). En negreta, els valors rellevants a comparar. Cal indicar que les proves al portàtil no es corresponen al mateix portàtil que s’ha utilitzat als Experiments del prototip de transcriptor.
 
 Per completar l’anàlisi, la **Taula 10** recull les altres mètriques d’avaluació per a les cinc mides del model Whisper, abans i després d’adaptar-les. Així podem comprovar si, la millora del WER, també es veu reflectida en l’error per caràcters, termes mèdics i en el sentit de la transcripció.
 
@@ -898,7 +898,7 @@ Al primer experiment (EXP01), fer servir el context complet del codificador baix
 | **20 s**     | 4,11 %                   | **1,03 %**                      | **0,45** |
 | **25 s**     | 2,40 %                   | 1,03 %                          | 0,37     |
 
-***Taula 13.*** WER i velocitat segons la durada de la finestra, aplicada a les 6 gravacions. En verd, els resultats òptims a les condicions del prototip. Les finestres de 25 s no redueixen l’error respecte a les de 20 s, la millora en la velocitat de transcripció no és necessària i les finestres més llargues obliguen a esperar més en el temps de transcripció.
+***Taula 13.*** WER i velocitat segons la durada de la finestra, aplicada a les 6 gravacions. En negreta, els resultats òptims a les condicions del prototip. Les finestres de 25 s no redueixen l’error respecte a les de 20 s, la millora en la velocitat de transcripció no és necessària i les finestres més llargues obliguen a esperar més en el temps de transcripció.
 
 Una finestra de 20 s, però, obliga a esperar gairebé mig minut abans de veure el primer text. Per resoldre-ho, a l’EXP05, el sistema transcriu primer els 10 primers segons i ho mostra en gris com a text provisional (**Figura 16, a la dreta)**; quan té la finestra de 20 s, el substitueix pel text definitiu en color negre (**Taula 14**).
 
