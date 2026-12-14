@@ -92,7 +92,7 @@ Per a cada model i condició de soroll calcula el WER, el CER, el MTRA (termes m
 | `termes_medics*.txt` | els termes mèdics del MTRA: 316 en anglès, 490 en castellà i 473 en català |
 | [`MANUAL.md`](MANUAL.md) | les ordres de cada experiment de la memòria |
 | [`prototip`(prototip) | Carpeta amb l'exportable del prototip de transcriptor de veu a text. També inclou cada experiment realitzat i els resultats obtinguts en cada cas. |
-| [`PrototipASR_V2`(https://github.com/u1050411/asr-noisy-hospital/tree/main/prototip) | Carpeta amb l'exportable del prototip de transcriptor de veu a text. També inclou cada experiment realitzat i els resultats obtinguts en cada cas. |
+| [`PrototipASR_V2`](https://github.com/u1050411/asr-noisy-hospital/tree/main/prototip) | Carpeta amb l'exportable del prototip de transcriptor de veu a text. També inclou cada experiment realitzat i els resultats obtinguts en cada cas. |
 
 
 ### Instal·lació
