@@ -91,8 +91,9 @@ Per a cada model i condició de soroll calcula el WER, el CER, el MTRA (termes m
 | `exporta.py` | fusiona un adaptador amb el seu model per convertir-lo a whisper.cpp o OpenVINO |
 | `termes_medics*.txt` | els termes mèdics del MTRA: 316 en anglès, 490 en castellà i 473 en català |
 | [`MANUAL.md`](MANUAL.md) | les ordres de cada experiment de la memòria |
-| [`prototip`(prototip) | Carpeta amb l'exportable del prototip de transcriptor de veu a text. També inclou cada experiment realitzat i els resultats obtinguts en cada cas. |
-| [`PrototipASR_V2`](https://github.com/u1050411/asr-noisy-hospital/tree/main/prototip) | Carpeta amb l'exportable del prototip de transcriptor de veu a text. També inclou cada experiment realitzat i els resultats obtinguts en cada cas. |
+| [`prototip`](https://github.com/u1050411/asr-noisy-hospital/tree/main/prototip) | Codi font i documentació del prototip de transcriptor: experiments, resultats, informes i instruccions. |
+| [`PrototipASR_V2`](https://github.com/u1050411/asr-noisy-hospital/releases/tag/PrototipASR_V2) | Release defintiu: Model, aplicació portable i codi font descarregable. |
+| [`PrototipASR_V2_Portable.zip`]([https://github.com/u1050411/asr-noisy-hospital/releases/tag/PrototipASR_V2](https://github.com/u1050411/asr-noisy-hospital/releases/download/PrototipASR_V2/PrototipASR_V2_Portable.zip) | Descàrrega directa del transcriptor (Windows de 64 bits · 560 MB · Sense instal·lar Python). |
 
 
 ### Instal·lació
